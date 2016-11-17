@@ -1,14 +1,21 @@
-Welcome to the karman-avionics wiki!
+<a name ="top"></a>Welcome to the karman-avionics wiki!
 
 Here you'll find info about the project and resources on embedded programming.
 
 [FAQ](FAQ)
 
+**Important Concepts**
+
+- [What is TWI?](#what-is-twii2c)
+- [What is SPI?](#what-is-spi)
+- [How does GPIO work?](#how-does-gpio-work)
+
+
 For the general Project Karman wiki, see [TODO](http://www.google.com)
 
 ##Important concepts
 
-###What is TWI/I2C?
+###<a name="what-is-twii2c"></a>What is TWI/I2C?
 I2C, or "Inter-Integrated Circuit", is the proprietary name for a communication protocol developed by Phillips Semiconductor (Now NXP semiconductors). Atmel, the developers of the AVR architecture, chose to call it TWI, or Twin Wire Interface, on their microcontrollers. 
 
 The protocol calls for two wires (hence Twin wire interface) to do "half-duplex" communication between integrated circuits. The two wires are **SCL** (Serial CLock) and **SDA** (Serial DAta). In order for it to work, there must be a Master and at least one Slave. It is important to know that Master controls the clock. The [wikipedia](https://en.wikipedia.org/wiki/I%C2%B2C) page says that some Slaves can perform something called "clock stretching", but we won't cover that.
@@ -21,8 +28,9 @@ Each I2C address is 7 bits long. The last bit of the byte is the R/W bit (read/w
 
 TODO finish this article
 
+[Back to Top](#top)
 
-###What is SPI?
+###<a name="what-is-spi"></a>What is SPI?
 SPI stands for Serial Peripheral Interface. It is a multi-wire communication protocol that many special function chips use to communicate with each other and a "Master". In common digital communications terminiology, our Microcontorller Unit (MCU), i.e. the processor, will be acting as "Master", while all the sensors will be the "Slaves".
 
 There are four data lines that matter for SPI. The first is the clock line, or **SCK** (Serial ClocK). This is toggled high and low by the Master module at a specific rate, or clock frequency. The resulting signal is a square wave, which tells the Slave at what rate to send or receive data.  Next is **MOSI**, which stands for "Master Out Slave In". This is the data line that the Master writes out its information for the slave into. Any outputs from the microcontroller to the "peripheral" (sensor, in our case) will be sent along this wire. **MISO**, which stands for "Master In Slave Out", is the data line that lets the Slave send information to the Master. Note that there are two data lines, MISO and MOSI. Master and Slave can be talking at the same time, something known as "Full Duplex."
@@ -31,7 +39,9 @@ An important note with SPI is that you can have an arbitrary number of Slaves co
 
 One method for managing SPI devices would be to handle arbitration of the hardware registers to a "manager" module. This manager would manage requests for SPI to be used, and prevent any driver from pulling their chip selects high in an unsafe manner.
 
-### How the GPIO (General Purpose Input/Output) pins work?
+[Back to Top](#top)
+
+###<a name="how-does-gpio-work"></a>How the GPIO (General Purpose Input/Output) pins work?
 See section 13 of the [manual](http://www.atmel.com/Images/Atmel-8331-8-and-16-bit-AVR-Microcontroller-XMEGA-AU_Manual.pdf).
 
 The AVR XMEGA architecture has many "Ports" with pins associated with them. They are labeled A-E, for the physical ports. There is such a thing as a virtual port, but we don't need that for this application. The first application we'll need to use these ports for is the chip select pin for an SPI (Serial Peripheral Interface) device. This pin, when pulled high, tells the device it's connected to that it's the intended recipient of any SPI traffic on the line.
@@ -76,3 +86,5 @@ Note that reading the PORTn.IN register gives you the value of every pin on the 
 
 See [this blogpost](http://leoninstruments.blogspot.com/2014/05/xmega-tutorial-ports-04.html) for some additional info.
 Also see [this pdf](http://www.atmel.com/images/doc8050.pdf) for an AVR application note.
+
+[Back to Top](#top)

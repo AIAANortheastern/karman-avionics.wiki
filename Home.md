@@ -11,8 +11,6 @@ For the general Project Karman wiki, see [TODO](http://www.google.com)
 ### How do I use the chip select pin for my peripheral?
 See section 13 of the [manual](http://www.atmel.com/Images/Atmel-8331-8-and-16-bit-AVR-Microcontroller-XMEGA-AU_Manual.pdf).
 
-See [here](http://leoninstruments.blogspot.com/2014/05/xmega-tutorial-ports-04.html) for some info 
-
 Each port has a set of eight pins in it. You'll know which pin is your device's chip select pin. For example, if your pin is pin 4 on port C, then you need to do two things to control it as a chip select. First, you need to set bit 4 of the data direction register for port C to 1. Each bit of the register corresponds to one pin on the port. To set (assert) pin 4 of port C to output, you would use the following code:
 ```c
 PORTC.DIRSET = PIN4_bm;
@@ -35,3 +33,5 @@ The code above does two things. One, it clears the control register. Pin Control
 ```c
 PORTC.PIN4CTRL |= (PORT_OPC_PULLUP_gc | PORT_ISC_RISING_gc | PORT_MASK_FOO_bm);
 ```
+See [this blogpost](http://leoninstruments.blogspot.com/2014/05/xmega-tutorial-ports-04.html) for some additional info.
+Also see [this pdf](http://www.atmel.com/images/doc8050.pdf) for an AVR application note.

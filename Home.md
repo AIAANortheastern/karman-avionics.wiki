@@ -35,5 +35,19 @@ The proper syntax to set multiple bits/group masks for a register would be somet
 ```c
 PORTC.PIN4CTRL |= (PORT_OPC_PULLUP_gc | PORT_ISC_RISING_gc | PORT_MASK_FOO_bm);
 ```
+
+The special DIRSET, OUTSET, and OUTCLEAR, and a few other registers are designed to be used with a bit mask. It is possible to set multiple bits at once, and to write multiple bits at once. You can even toggle every pin on the port! Just use the PORTn.DIR and PORTn.OUT registers. These control the entire port. Be careful! If someone else is trying to use the same port for their peripheral, you modifying the entire port could cause huge problems. It's way safer to just use the special registers.
+
+In order to read the value currently at a pin you've set as an input, just read the PORTn.IN register as below:
+```c
+uint8_t fooPortInput = PORTE.IN;
+
+if ((fooPortInput & MY_COOL_BITMASK) == MY_COOL_BITMASK)
+{
+   /* Do stuff that requires your bits to be set */
+}
+```
+Note that reading the PORTn.IN register gives you the value of every pin on the port, not just one. 
+
 See [this blogpost](http://leoninstruments.blogspot.com/2014/05/xmega-tutorial-ports-04.html) for some additional info.
 Also see [this pdf](http://www.atmel.com/images/doc8050.pdf) for an AVR application note.

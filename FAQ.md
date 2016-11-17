@@ -1,8 +1,8 @@
 #Frequently Asked Questions
 
-Q:Help how do I do the thing?
+*    Q: Help how do I do the thing?
+    A: Please be more descriptive
 
-A: Please be more descriptive
 
 Q: I have a question about C that I didn't find on the wiki
 

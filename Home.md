@@ -3,6 +3,7 @@
 Here you'll find info about the project and resources on embedded programming.
 
 **Pages**
+- [README](../../README.md)
 - [FAQ](FAQ)
 - [Glossary](Glossary)
 

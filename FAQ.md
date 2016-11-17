@@ -1,6 +1,6 @@
 #Frequently Asked Questions
 
-[Back to Homepage](..)
+[[Back to Homepage|home]]
 
 ###Q: Help how do I do the thing?
 A: Please be more descriptive

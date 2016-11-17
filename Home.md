@@ -27,9 +27,38 @@ In order to send information to a particular slave, you need to know its address
 
 I2C communication happens in a moderately complicated way. First, the Master pulls SDA low, to alert all the slaves that a communication is coming. Then, Master transmits the device address of the slave it wants to talk to on the SDA line. Timing is guaranteed by Master changing the value of SDA on the falling edge of SCL and the slaves reading the value of the SDA line (0 or 1) at the rising edge of SCL. See the [timing diagram](https://en.wikipedia.org/wiki/I%C2%B2C#Timing_diagram) on wikipedia for a clearer picture). After the address, Master either transmits one or two bytes of data, or waits for the slave to send it data back. 
 
-Each I2C address is 7 bits long. The last bit of the byte is the R/W bit (read/write). 
+Each I2C address is 7 bits long. The last bit of the byte is the R/W bit (read/write). A common thing to do is to treat the address as a 7 bit word, and add the last bit in just before sending it to the data register. For example, if your device's read address is b10001010, the write address will be b10001011. A better way to express this would be with hexadecimal, and with some fancy bit shifts. So, for example:
+```c
+/* b10001010 == 0x8A */
+/* b10001011 == 0x8B */
+/*  ^   ^            */
+/*  8   B            */
+#define DEV_ADDR (0x45) /* This is the address above left shifted 1 */
+/* b1000101X --> shift left 1, the last bit is a don't care
+   b01000101 --> The rightmost digit drops off 
+    ^   ^
+    4   5
+*/
+#define DEV_READ (DEV_ADDR << 1 | 0x00)       /* 0x8A */
+#define DEV_WRITE (DEV_ADDR << 1 | 0x01)      /* 0x8B */
+```
 
-TODO finish this article
+A strong knowledge of hexadecimal numbers and how it relates to binary is very important.
+
+In order to communicate with a TWI device, the hardware driver must know two things:
+- The address of the slave
+- The data you want to send
+
+For most use cases, there are either two or three bytes needed to do that. For a write command, you would send three bytes:
+- Slave Address (with write bit set)
+- Register Address (where do you want to write?)
+- Value (what do you want to write there?)
+
+For a read command, you might only send two bytes:
+- Slave Address (with read bit set)
+- Register Address (what register do you want to read?)
+
+The exact bytes that need to be sent will be specified in the datasheet of the device.
 
 [Back to Top](#top)
 

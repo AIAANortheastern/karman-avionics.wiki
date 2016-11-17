@@ -2,7 +2,7 @@
 
 _italicized terms_ in a definition have their own definition.
 
-[Back to Homepage](/Home)
+[[Back to Homepage|home]]
 
 - bus : a communication system between devices. Generally consisting of one or more wires that are connected to all the devices.
 

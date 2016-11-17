@@ -29,7 +29,9 @@ There are other registers defined for each port (and each pin!). One that should
 PORTC.PIN4CTRL &= 0;
 PORTC.PIN4CTRL |= PORT_OPC_PULLUP_gc;
 ```
-The code above does two things. One, it clears the control register. Pin Control registers are described on page 152 of the [manual](http://www.atmel.com/Images/Atmel-8331-8-and-16-bit-AVR-Microcontroller-XMEGA-AU_Manual.pdf). Then we set the pin to use a pullup by using the "group mask" for OutPut Control Pullup. If we wanted, we could also set the pin to limit its slew rate, invert the input/output (i.e writing 1 actually deasserts the pin. Oh god), and change its input sense configuration. Since we're using it as an output, we don't really care about the input sensing. It's not high frequency, so we don't care about slew rate, and we want to assert the pin when we write 1 to it so we want all the other bits of the control register to be 0. The proper syntax to set multiple bits/group masks for a register would be something like:
+The code above does two things. One, it clears the control register. Pin Control registers are described on page 152 of the [manual](http://www.atmel.com/Images/Atmel-8331-8-and-16-bit-AVR-Microcontroller-XMEGA-AU_Manual.pdf). Then we set the pin to use a pullup by using the "group mask" for OutPut Control Pullup. If we wanted, we could also set the pin to limit its slew rate, invert the input/output (i.e writing 1 actually deasserts the pin. Oh god), and change its input sense configuration. Since we're using it as an output, we don't really care about the input sensing. It's not high frequency, so we don't care about slew rate, and we want to assert the pin when we write 1 to it so we want all the other bits of the control register to be 0. 
+
+The proper syntax to set multiple bits/group masks for a register would be something like:
 ```c
 PORTC.PIN4CTRL |= (PORT_OPC_PULLUP_gc | PORT_ISC_RISING_gc | PORT_MASK_FOO_bm);
 ```

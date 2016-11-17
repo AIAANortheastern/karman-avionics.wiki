@@ -1,5 +1,7 @@
 #Frequently Asked Questions
 
+[Back to Homepage](../)
+
 ###Q: Help how do I do the thing?
 A: Please be more descriptive
 

@@ -1,4 +1,4 @@
-#Frequently Asked Questions
+#<a name="top"></a>Frequently Asked Questions
 
 [[Back to Homepage|home]]
 

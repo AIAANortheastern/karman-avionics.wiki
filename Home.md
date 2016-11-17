@@ -3,7 +3,7 @@
 Here you'll find info about the project and resources on embedded programming.
 
 **Pages**
-- [README](../../karman-avionics/README.md)
+- [README](../../karman-avionics/blob/master/README.md)
 - [FAQ](FAQ)
 - [Glossary](Glossary)
 

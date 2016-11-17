@@ -60,6 +60,10 @@ For a read command, you might only send two bytes:
 
 The exact bytes that need to be sent will be specified in the datasheet of the device.
 
+One important note is that, on AVR XMEGA, writing to the ADDR register will initiate the transaction. Therefore, the data must be ready to go before doing that.
+
+After sending these bytes, the Master will wait for the slave to start toggling the SDA line, sending the data back. The incoming data ends up in the TWI DATA register. There it can be retrieved by an Interrupt Service Routine (ISR) and stored somewhere for retrieval by the driver or task.
+
 [Back to Top](#top)
 
 ###<a name="what-is-spi"></a>What is SPI?

@@ -1,4 +1,4 @@
-There are a lot of steps involved in compiling C code. A rough outline is as follows:
+<a name="top"></a>There are a lot of steps involved in compiling C code. A rough outline is as follows:
 
 - The C Preprocessor does a pass through the files, handling its **directives**
 - The C Compiler massages the code, doing multiple passes of optimization

@@ -2,7 +2,9 @@
 
 Here you'll find info about the project and resources on embedded programming.
 
-[FAQ](FAQ)
+**Pages**
+- [FAQ](FAQ)
+- [Glossary](Glossary)
 
 **Important Concepts**
 

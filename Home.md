@@ -8,8 +8,33 @@ For the general Project Karman wiki, see [TODO](http://www.google.com)
 
 ##Important concepts
 
-### How do I use the chip select pin for my peripheral?
+###What is TWI/I2C?
+I2C, or "Inter-Integrated Circuit", is the proprietary name for a communication protocol developed by Phillips Semiconductor (Now NXP semiconductors). Atmel, the developers of the AVR architecture, chose to call it TWI, or Twin Wire Interface, on their microcontrollers. 
+
+The protocol calls for two wires (hence Twin wire interface) to do "half-duplex" communication between integrated circuits. The two wires are **SCL** (Serial CLock) and **SDA** (Serial DAta). In order for it to work, there must be a Master and at least one Slave. It is important to know that Master controls the clock. The [wikipedia](https://en.wikipedia.org/wiki/I%C2%B2C) page says that some Slaves can perform something called "clock stretching", but we won't cover that.
+
+In order to send information to a particular slave, you need to know its address. The addresses for I2C-compliant devices are purchased from NXP Semiconductors, and are as such handled globally. Each integrated circuit (sensor, in our case) has its own unique device address, that acts as its "phone number."
+
+I2C communication happens in a moderately complicated way. First, the Master pulls SDA low, to alert all the slaves that a communication is coming. Then, Master transmits the device address of the slave it wants to talk to on the SDA line. Timing is guaranteed by Master changing the value of SDA on the falling edge of SCL and the slaves reading the value of the SDA line (0 or 1) at the rising edge of SCL. See the [timing diagram](https://en.wikipedia.org/wiki/I%C2%B2C#Timing_diagram) on wikipedia for a clearer picture). After the address, Master either transmits one or two bytes of data, or waits for the slave to send it data back. 
+
+Each I2C address is 7 bits long. The last bit of the byte is the R/W bit (read/write). 
+
+TODO finish this article
+
+
+###What is SPI?
+SPI stands for Serial Peripheral Interface. It is a multi-wire communication protocol that many special function chips use to communicate with each other and a "Master". In common digital communications terminiology, our Microcontorller Unit (MCU), i.e. the processor, will be acting as "Master", while all the sensors will be the "Slaves".
+
+There are four data lines that matter for SPI. The first is the clock line, or **SCK** (Serial ClocK). This is toggled high and low by the Master module at a specific rate, or clock frequency. The resulting signal is a square wave, which tells the Slave at what rate to send or receive data.  Next is **MOSI**, which stands for "Master Out Slave In". This is the data line that the Master writes out its information for the slave into. Any outputs from the microcontroller to the "peripheral" (sensor, in our case) will be sent along this wire. **MISO**, which stands for "Master In Slave Out", is the data line that lets the Slave send information to the Master. Note that there are two data lines, MISO and MOSI. Master and Slave can be talking at the same time, something known as "Full Duplex."
+
+An important note with SPI is that you can have an arbitrary number of Slaves connected to the same wires. All Slaves that want to talk to the Master have the same MISO, MOSI, and SCK lines. These three wires act as a common "bus" connecting all the devices together.  The last data line is the Chip Select (**CS**). Without this pin, nothing happens. The chip select is line that connects a pin on your Master to the CS pin on the device. By raising the Chip select pin high, you are telling that particular device that you want it to be listening. Each peripheral has its own chip select pin assigned to it. It is really bad to have multiple chip select pins high at the same time. Note that this pin is **NOT** part of the SPI hardware registers or implementation. It is generally a **GPIO** (General Purpose Input/Output) pin. It is the responsibility of the application developer to manage the chip select pin. This involves setting it high to talk to your device and pulling it low to signal that you're done. 
+
+One method for managing SPI devices would be to handle arbitration of the hardware registers to a "manager" module. This manager would manage requests for SPI to be used, and prevent any driver from pulling their chip selects high in an unsafe manner.
+
+### How the GPIO (General Purpose Input/Output) pins work?
 See section 13 of the [manual](http://www.atmel.com/Images/Atmel-8331-8-and-16-bit-AVR-Microcontroller-XMEGA-AU_Manual.pdf).
+
+The AVR XMEGA architecture has many "Ports" with pins associated with them. They are labeled A-E, for the physical ports. There is such a thing as a virtual port, but we don't need that for this application. The first application we'll need to use these ports for is the chip select pin for an SPI (Serial Peripheral Interface) device. This pin, when pulled high, tells the device it's connected to that it's the intended recipient of any SPI traffic on the line.
 
 Each port has a set of eight pins in it. You'll know which pin is your device's chip select pin. For example, if your pin is pin 4 on port C, then you need to do two things to control it as a chip select. First, you need to set bit 4 of the data direction register for port C to 1. Each bit of the register corresponds to one pin on the port. To set (assert) pin 4 of port C to output, you would use the following code:
 ```c

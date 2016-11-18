@@ -6,10 +6,10 @@ Here you'll find info about the project and resources on embedded programming.
 - [README](../../karman-avionics/blob/master/README.md)
 - [FAQ](FAQ)
 - [Glossary](Glossary)
+- [C Coding Basics](C-Coding-Basics-For-Karman)
 
 **Important Concepts**
 
-- [C Coding Basics]()
 - [What is TWI?](#what-is-twii2c)
 - [What is SPI?](#what-is-spi)
 - [How does GPIO work?](#how-does-gpio-work)

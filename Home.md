@@ -9,13 +9,13 @@ Here you'll find info about the project and resources on embedded programming.
 
 **Important Concepts**
 
-- [C Coding Basics](#basics)
+- [C Coding Basics]()
 - [What is TWI?](#what-is-twii2c)
 - [What is SPI?](#what-is-spi)
 - [How does GPIO work?](#how-does-gpio-work)
 
 
-For the general Project Karman wiki, see [TODO](http://www.google.com)
+For the general Project Karman wiki, see [here](http://nuaiaa.shoutwiki.com)
 
 ##Important concepts
 

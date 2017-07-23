@@ -28,7 +28,7 @@ In order to send information to a particular slave, you need to know its address
 
 I2C communication happens in a moderately complicated way. First, the Master pulls SDA low, to alert all the slaves that a communication is coming. Then, Master transmits the device address of the slave it wants to talk to on the SDA line. Timing is guaranteed by Master changing the value of SDA on the falling edge of SCL and the slaves reading the value of the SDA line (0 or 1) at the rising edge of SCL. See the [timing diagram](https://en.wikipedia.org/wiki/I%C2%B2C#Timing_diagram) on wikipedia for a clearer picture). After the address, Master either transmits one or two bytes of data, or waits for the slave to send it data back. 
 
-Each I2C address is 7 bits long. The last bit of the byte is the R/W bit (read/write). A common thing to do is to treat the address as a 7 bit word, and add the last bit in just before sending it to the data register. For example, if your device's read address is b10001010, the write address will be b10001011. A better way to express this would be with hexadecimal, and with some fancy bit shifts. So, for example:
+Each I2C address is 7 bits long. The last bit of the byte is the R/W bit (read/write). A common thing to do is to treat the address as a 7 bit word, and add the last bit in just before sending it to the data register. For example, if your device's read address is b10001011, the write address will be b10001010. A better way to express this would be with hexadecimal, and with some fancy bit shifts. So, for example:
 ```c
 /* b10001010 == 0x8A */
 /* b10001011 == 0x8B */
@@ -40,8 +40,8 @@ Each I2C address is 7 bits long. The last bit of the byte is the R/W bit (read/w
     ^   ^
     4   5
 */
-#define DEV_READ (DEV_ADDR << 1 | 0x00)       /* 0x8A */
-#define DEV_WRITE (DEV_ADDR << 1 | 0x01)      /* 0x8B */
+#define DEV_WRITE (DEV_ADDR << 1 | 0x00)       /* 0x8A */
+#define DEV_READ (DEV_ADDR << 1 | 0x01)      /* 0x8B */
 ```
 
 A strong knowledge of hexadecimal numbers and how it relates to binary is very important.

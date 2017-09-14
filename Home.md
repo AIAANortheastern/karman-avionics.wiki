@@ -68,7 +68,7 @@ After sending these bytes, the Master will wait for the slave to start toggling 
 [Back to Top](#top)
 
 ### <a name="what-is-spi"></a>What is SPI?
-SPI stands for Serial Peripheral Interface. It is a multi-wire communication protocol that many special function chips use to communicate with each other and a "Master". In common digital communications terminiology, our Microcontorller Unit (MCU), i.e. the processor, will be acting as "Master", while all the sensors will be the "Slaves".
+SPI stands for Serial Peripheral Interface. It is a multi-wire communication protocol that many special function chips use to communicate with each other and a "Master". In common digital communications terminology, our Microcontroller Unit (MCU), i.e. the processor, will be acting as "Master", while all the sensors will be the "Slaves".
 
 There are four data lines that matter for SPI. The first is the clock line, or **SCK** (Serial ClocK). This is toggled high and low by the Master module at a specific rate, or clock frequency. The resulting signal is a square wave, which tells the Slave at what rate to send or receive data.  Next is **MOSI**, which stands for "Master Out Slave In". This is the data line that the Master writes out its information for the slave into. Any outputs from the microcontroller to the "peripheral" (sensor, in our case) will be sent along this wire. **MISO**, which stands for "Master In Slave Out", is the data line that lets the Slave send information to the Master. Note that there are two data lines, MISO and MOSI. Master and Slave can be talking at the same time, something known as "Full Duplex."
 
